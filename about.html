@@ -6,201 +6,114 @@
     <title>About — Ashish</title>
     <link rel="icon" href="assets/logo.png" type="image/png">
     <meta name="description" content="The journey, skills and philosophy of Ashish, App Developer and designer.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
+    <link rel="preload" href="assets/fonts/host-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/anton-400-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="pages.css">
     <link rel="stylesheet" href="motion.css">
-    <script>(function(){var d=document.documentElement;d.classList.add('js');var t;try{t=localStorage.getItem('theme');}catch(e){}if(!t){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}d.setAttribute('data-theme',t);})();</script>
+    <script>(function(){var d=document.documentElement;d.classList.add('js');})();</script>
 </head>
 <body>
     <header class="site-header">
-        <div class="container">
-            <div class="header-bar">
-                <a href="index.html" class="brand" aria-label="Ashish — home">
-                    <span class="brand-logo" aria-hidden="true"><img src="assets/logo.png" alt=""></span>
-                </a>
-                <nav class="nav" aria-label="Primary">
-                    <a href="about.html" class="nav-link active" aria-current="page">About</a>
-                    <a href="projects.html" class="nav-link">Work</a>
-                    <a href="contact.html" class="nav-link">Contact</a>
-                </nav>
-                <div class="header-actions">
-                    <button type="button" class="theme-toggle-btn" aria-label="Toggle color theme">
-                        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-                        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
-                    </button>
-                    <a href="mailto:ashish.maxx4688@gmail.com" class="btn btn-primary btn-sm header-cta">Let's talk</a>
-                </div>
-            </div>
+        <div class="header-bar">
+            <a href="index.html" class="brand" aria-label="Ashish, home">
+                <span class="brand-logo" aria-hidden="true"><img src="assets/logo.png" alt=""></span>
+                <span class="brand-word" aria-hidden="true">Ashish<span class="brand-dot">.</span></span>
+            </a>
+            <p class="header-note">App developer &amp; designer<br>building apps, websites &amp; brands</p>
+            <p class="header-note"><a href="mailto:ashish.maxx4688@gmail.com">ashish.maxx4688@gmail.com</a><br>Available for new work</p>
+            <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="menu-panel" aria-label="Open menu"><span></span><span></span><span></span></button>
         </div>
     </header>
 
-    <main>
+    <nav class="menu-panel" id="menu-panel" aria-label="Primary">
+        <div class="menu-info">
+            <p><a href="https://github.com/maxx4688" target="_blank" rel="noopener noreferrer">GitHub</a><br><a href="https://x.com/maxx4688" target="_blank" rel="noopener noreferrer">X / Twitter</a><br><a href="https://www.instagram.com/maxx4688" target="_blank" rel="noopener noreferrer">Instagram</a><br><a href="https://www.reddit.com/user/maxx4688" target="_blank" rel="noopener noreferrer">Reddit</a></p>
+            <p><a href="mailto:ashish.maxx4688@gmail.com">ashish.maxx4688@gmail.com</a><br>Available for new work</p>
+        </div>
+        <div class="menu-links"><a href="index.html"><span class="idx">01</span>Home</a><a href="about.html" aria-current="page"><span class="idx">02</span>About</a><a href="projects.html"><span class="idx">03</span>Work</a><a href="contact.html"><span class="idx">04</span>Contact</a></div>
+        <div class="menu-tools" aria-hidden="true"><span>Flutter</span><span>Dart</span><span>Firebase</span><span>Supabase</span><span>Swift</span><span>Riverpod</span><span>HTML</span><span>CSS</span></div>
+    </nav>
+
+    <nav class="rail-social" aria-label="Social"><a href="https://github.com/maxx4688" target="_blank" rel="noopener noreferrer" aria-label="GitHub">GitHub.</a><a href="https://x.com/maxx4688" target="_blank" rel="noopener noreferrer" aria-label="X / Twitter">X.</a><a href="https://www.instagram.com/maxx4688" target="_blank" rel="noopener noreferrer" aria-label="Instagram">Insta.</a></nav>
+    <span class="rail-cue" aria-hidden="true"><svg viewBox="0 0 16 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1v25M1 19l7 7 7-7"/></svg></span>
+    <a href="contact.html" class="fab" aria-label="Say hello"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 11V6a2 2 0 0 0-4 0v5"/><path d="M14 10V4a2 2 0 0 0-4 0v6"/><path d="M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-6-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg></a>
+    <main id="main">
         <section class="page-hero container">
-            <p class="eyebrow reveal">About</p>
-            <h1 class="reveal">Developer by craft, <em>designer</em> by instinct.</h1>
+            <div class="orbs" aria-hidden="true"><span class="orb" style="--size:480px;right:-180px;top:4%;--speed:0.18"></span><span class="orb" style="--size:240px;right:20%;top:66%;--speed:0.3"></span></div>
+            <h1 class="page-title reveal"><span class="display">Developer</span> <span class="script">designer by instinct</span></h1>
             <p class="lead reveal">I'm a creative developer and problem solver who started in HR and fell for building things. Today I design and ship apps and websites that feel calm, clear and well made.</p>
             <div class="hero-actions reveal">
-                <a href="contact.html" class="btn btn-primary">Let's connect
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-                </a>
-                <a href="projects.html" class="btn btn-ghost">View projects</a>
+                <a href="contact.html" class="btn btn-primary">Let's connect <svg viewBox="0 0 26 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 7h23M18 1l6 6-6 6"/></svg></a>
+                <a href="projects.html" class="btn">View projects <svg viewBox="0 0 26 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 7h23M18 1l6 6-6 6"/></svg></a>
             </div>
         </section>
 
         <section class="section container" id="journey">
             <div class="split">
                 <div class="split-aside reveal">
-                    <p class="eyebrow">Journey</p>
-                    <h2 class="section-title">My tech <em>path</em></h2>
-                    <p class="section-lead">From an HR specialization to shipping production apps — a few milestones along the way.</p>
+                    <h2 class="section-title">My tech path</h2>
+                    <p class="section-lead">From an HR specialization to shipping production apps: a few milestones along the way.</p>
                 </div>
                 <ol class="timeline">
-                    <li class="timeline-item reveal">
-                        <span class="timeline-year">2022</span>
-                        <ul class="timeline-events">
-                            <li>Admitted as an HR specialization student.</li>
-                            <li><span class="month">October</span>Started exploring Flutter and Dart.</li>
-                        </ul>
-                    </li>
-                    <li class="timeline-item reveal">
-                        <span class="timeline-year">2023</span>
-                        <ul class="timeline-events">
-                            <li>Built my first working Android app with a database and APIs.</li>
-                            <li><span class="month">March</span>Started learning HTML and CSS.</li>
-                        </ul>
-                    </li>
-                    <li class="timeline-item reveal">
-                        <span class="timeline-year">2024</span>
-                        <ul class="timeline-events">
-                            <li>Took on bigger projects to learn and explore something new, while leading on-campus HR activities in decision making and conflict management.</li>
-                            <li><span class="month">August</span>Landed my first developer job as a App Developer.</li>
-                            <li><span class="month">October</span>Published my first app on GitHub, publicly accessible.</li>
-                        </ul>
-                    </li>
-                    <li class="timeline-item reveal">
-                        <span class="timeline-year">2025</span>
-                        <ul class="timeline-events">
-                            <li>Focused on app reliability with neat, polished user interfaces.</li>
-                            <li><span class="month">And onward</span>Still building, still learning.</li>
-                        </ul>
-                    </li>
+                    <li class="timeline-item reveal"><span class="timeline-year display">2022</span><ul class="timeline-events"><li><span class="month">Start</span>Admitted as an HR specialization student.</li><li><span class="month">October</span>Started exploring Flutter and Dart.</li></ul></li>
+                    <li class="timeline-item reveal"><span class="timeline-year display">2023</span><ul class="timeline-events"><li><span class="month">Early</span>Built my first working Android app with a database and APIs.</li><li><span class="month">March</span>Started learning HTML and CSS.</li></ul></li>
+                    <li class="timeline-item reveal"><span class="timeline-year display">2024</span><ul class="timeline-events"><li><span class="month">All year</span>Took on bigger projects to learn and explore something new, while leading on-campus HR activities in decision making and conflict management.</li><li><span class="month">August</span>Landed my first developer job as an App Developer.</li><li><span class="month">October</span>Published my first app on GitHub, publicly accessible.</li></ul></li>
+                    <li class="timeline-item reveal"><span class="timeline-year display">2025</span><ul class="timeline-events"><li><span class="month">Focus</span>Focused on app reliability with neat, polished user interfaces.</li><li><span class="month">And onward</span>Still building, still learning.</li></ul></li>
                 </ol>
             </div>
         </section>
 
         <section class="section container" id="skills">
-            <div class="section-head reveal">
-                <div>
-                    <p class="eyebrow">Skills</p>
-                    <h2 class="section-title">Skills &amp; <em>expertise</em></h2>
+            <div class="split">
+                <div class="split-aside reveal"><h2 class="section-title">Skills &amp; expertise</h2></div>
+                <div class="skills-list">
+                    <div class="skill reveal"><span class="skill-name">App development (Android &amp; iOS)</span><span class="skill-value">90%</span><div class="skill-bar-track"><div class="skill-bar-fill" data-width="90%"></div></div></div><div class="skill reveal"><span class="skill-name">Graphic design</span><span class="skill-value">85%</span><div class="skill-bar-track"><div class="skill-bar-fill" data-width="85%"></div></div></div><div class="skill reveal"><span class="skill-name">Backend</span><span class="skill-value">80%</span><div class="skill-bar-track"><div class="skill-bar-fill" data-width="80%"></div></div></div><div class="skill reveal"><span class="skill-name">HR activities</span><span class="skill-value">80%</span><div class="skill-bar-track"><div class="skill-bar-fill" data-width="80%"></div></div></div><div class="skill reveal"><span class="skill-name">UI/UX design</span><span class="skill-value">75%</span><div class="skill-bar-track"><div class="skill-bar-fill" data-width="75%"></div></div></div><div class="skill reveal"><span class="skill-name">Motion design</span><span class="skill-value">75%</span><div class="skill-bar-track"><div class="skill-bar-fill" data-width="75%"></div></div></div><div class="skill reveal"><span class="skill-name">Logo design</span><span class="skill-value">70%</span><div class="skill-bar-track"><div class="skill-bar-fill" data-width="70%"></div></div></div><div class="skill reveal"><span class="skill-name">Front-end web development</span><span class="skill-value">50%</span><div class="skill-bar-track"><div class="skill-bar-fill" data-width="50%"></div></div></div>
                 </div>
-            </div>
-            <div class="skills-grid">
-                <div class="skill reveal"><div class="skill-head"><span>App development (Android & iOS)</span><span>90%</span></div><div class="skill-bar-track"><div class="skill-bar-fill" data-width="90%"></div></div></div>
-                <div class="skill reveal"><div class="skill-head"><span>Backend</span><span>80%</span></div><div class="skill-bar-track"><div class="skill-bar-fill" data-width="80%"></div></div></div>
-                <div class="skill reveal"><div class="skill-head"><span>Graphic design</span><span>85%</span></div><div class="skill-bar-track"><div class="skill-bar-fill" data-width="85%"></div></div></div>
-                <div class="skill reveal"><div class="skill-head"><span>HR activities</span><span>80%</span></div><div class="skill-bar-track"><div class="skill-bar-fill" data-width="80%"></div></div></div>
-                <div class="skill reveal"><div class="skill-head"><span>UI/UX design</span><span>75%</span></div><div class="skill-bar-track"><div class="skill-bar-fill" data-width="75%"></div></div></div>
-                <div class="skill reveal"><div class="skill-head"><span>Motion design</span><span>75%</span></div><div class="skill-bar-track"><div class="skill-bar-fill" data-width="75%"></div></div></div>
-                <div class="skill reveal"><div class="skill-head"><span>Logo design</span><span>70%</span></div><div class="skill-bar-track"><div class="skill-bar-fill" data-width="70%"></div></div></div>
-                <div class="skill reveal"><div class="skill-head"><span>Front-end web development</span><span>50%</span></div><div class="skill-bar-track"><div class="skill-bar-fill" data-width="50%"></div></div></div>
             </div>
         </section>
 
         <section class="section container" id="philosophy">
             <div class="split">
-                <div class="reveal">
-                    <p class="eyebrow">Philosophy</p>
-                    <p class="quote">“Good environments make good work — and good work makes a positive impact.”</p>
-                </div>
+                <p class="quote reveal">&ldquo;Good environments make good work, and good work makes a positive impact.&rdquo;</p>
                 <div class="prose reveal">
-                    <p>I believe in creating environments that improve working efficiency and the final output. Every project is an opportunity to learn, innovate, and make a positive impact — whether in tech, programming, or human resource management.</p>
+                    <p>I believe in creating environments that improve working efficiency and the final output. Every project is an opportunity to learn, innovate, and make a positive impact, whether in tech, programming, or human resource management.</p>
                     <p>My approach combines structured team building with creative problem-solving, always keeping the end user in mind. I stay current with new technologies while keeping a strong foundation in core principles.</p>
-                    <p>A focused, formal working environment is how I get the highest-quality output — for myself and the people I work with.</p>
+                    <p>A focused, formal working environment is how I get the highest-quality output, for myself and the people I work with.</p>
                 </div>
             </div>
         </section>
 
         <section class="section container" id="beyond-coding">
-            <div class="section-head reveal">
-                <div>
-                    <p class="eyebrow">Beyond coding</p>
-                    <h2 class="section-title">When I'm <em>offline</em></h2>
-                </div>
-            </div>
-            <div class="interest-grid">
-                <article class="interest reveal">
-                    <span class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20l6-10 4 6 3-4 5 8H3z"/><circle cx="17" cy="6" r="2"/></svg></span>
-                    <h3>Nature trails</h3>
-                    <p>Exploring trails and capturing landscapes — freezing the moment.</p>
-                </article>
-                <article class="interest reveal">
-                    <span class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r="1.5"/><circle cx="17.5" cy="10.5" r="1.5"/><circle cx="8.5" cy="7.5" r="1.5"/><circle cx="6.5" cy="12.5" r="1.5"/><path d="M12 2a10 10 0 0 0 0 20c1 0 1.7-.8 1.7-1.7 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.8-1.7 1.7-1.7H16a6 6 0 0 0 6-6c0-4.9-4.5-8.4-10-8.4z"/></svg></span>
-                    <h3>Painting</h3>
-                    <p>Filling a white canvas to give my imagination a visual voice.</p>
-                </article>
-                <article class="interest reveal">
-                    <span class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 11v3M5.5 12.5h3M15 12h.01M18 13h.01"/></svg></span>
-                    <h3>FPS games</h3>
-                    <p>Out-playing the competition in fast-paced shooters.</p>
-                </article>
-                <article class="interest reveal">
-                    <span class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 6.5v11M17.5 6.5v11M3 9v6M21 9v6M6.5 12h11"/></svg></span>
-                    <h3>Fitness</h3>
-                    <p>Building physical health for a clear, healthy mind.</p>
-                </article>
-            </div>
-        </section>
-
-        <section class="section container">
-            <div class="cta-panel reveal">
-                <p class="eyebrow">Say hello</p>
-                <h2>Let's make something <em>worth using.</em></h2>
-                <p>Open to collaborations, freelance projects and conversations about new ideas.</p>
-                <div class="hero-actions">
-                    <a href="contact.html" class="btn btn-primary">Get in touch</a>
-                    <a href="projects.html" class="btn btn-ghost">See the work</a>
-                </div>
+            <div class="section-head reveal"><h2 class="section-title">When I'm offline</h2></div>
+            <div class="interest-list">
+                <article class="interest reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20l6-10 4 6 3-4 5 8H3z"/><circle cx="17" cy="6" r="2"/></svg><h3>Nature trails</h3><p>Exploring trails and capturing landscapes, freezing the moment.</p></article><article class="interest reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r="1.5"/><circle cx="17.5" cy="10.5" r="1.5"/><circle cx="8.5" cy="7.5" r="1.5"/><circle cx="6.5" cy="12.5" r="1.5"/><path d="M12 2a10 10 0 0 0 0 20c1 0 1.7-.8 1.7-1.7 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.8-1.7 1.7-1.7H16a6 6 0 0 0 6-6c0-4.9-4.5-8.4-10-8.4z"/></svg><h3>Painting</h3><p>Filling a white canvas to give my imagination a visual voice.</p></article><article class="interest reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 11v3M5.5 12.5h3M15 12h.01M18 13h.01"/></svg><h3>FPS games</h3><p>Out-playing the competition in fast-paced shooters.</p></article><article class="interest reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 6.5v11M17.5 6.5v11M3 9v6M21 9v6M6.5 12h11"/></svg><h3>Fitness</h3><p>Building physical health for a clear, healthy mind.</p></article>
             </div>
         </section>
     </main>
 
     <footer class="site-footer">
         <div class="container">
-            <div class="footer-grid">
-                <div class="footer-brand">
-                    <a href="index.html" class="brand"><span class="brand-logo" aria-hidden="true"><img src="assets/logo.png" alt=""></span><span>Ashish<span class="brand-dot">.</span></span></a>
-                    <p>App Developer &amp; designer crafting calm, considered digital products.</p>
-                </div>
-                <div class="footer-col">
-                    <h4>Pages</h4>
-                    <ul>
-                        <li><a href="index.html">Home</a></li>
-                        <li><a href="about.html">About</a></li>
-                        <li><a href="projects.html">Work</a></li>
-                        <li><a href="contact.html">Contact</a></li>
-                    </ul>
-                </div>
-                <div class="footer-col">
-                    <h4>Elsewhere</h4>
-                    <ul>
-                        <li><a href="mailto:ashish.maxx4688@gmail.com">Email</a></li>
-                        <li><a href="https://github.com/maxx4688" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-                        <li><a href="https://x.com/maxx4688" target="_blank" rel="noopener noreferrer">X / Twitter</a></li>
-                        <li><a href="https://www.instagram.com/maxx4688" target="_blank" rel="noopener noreferrer">Instagram</a></li>
-                    </ul>
-                </div>
+            <div class="footer-contact">
+                <h2 class="visually-hidden">Contact</h2>
+                <a href="mailto:ashish.maxx4688@gmail.com" class="footer-email">ashish.maxx4688@gmail.com</a>
+                <a href="contact.html" class="footer-email">Leave me a note</a>
+                <p class="footer-sub">Collaborations, freelance briefs, or a short note about what you're building next. I reply to every message.</p>
             </div>
+            <div class="footer-grid">
+                <div class="footer-col"><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="projects.html">Work</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+                <div class="footer-col"><ul><li><a href="https://github.com/maxx4688" target="_blank" rel="noopener noreferrer">GitHub</a></li><li><a href="https://x.com/maxx4688" target="_blank" rel="noopener noreferrer">X / Twitter</a></li><li><a href="https://www.instagram.com/maxx4688" target="_blank" rel="noopener noreferrer">Instagram</a></li><li><a href="https://www.reddit.com/user/maxx4688" target="_blank" rel="noopener noreferrer">Reddit</a></li></ul></div>
+                <div class="footer-col"><p>App developer &amp; designer<br>Building since 2022<br><span class="status-dot">Available for new work</span></p></div>
+            </div>
+            <div class="footer-tools" aria-hidden="true"><span>Flutter</span><span>Dart</span><span>Firebase</span><span>Supabase</span><span>Swift</span><span>Riverpod</span><span>HTML</span><span>CSS</span></div>
             <div class="footer-bottom">
-                <span>&copy; 2026 Ashish. All rights reserved.</span>
-                <span class="status-dot">Available for new work</span>
+                <span>Hand-built with HTML, CSS and JavaScript</span>
+                <span>&copy; 2022 &ndash; 2026 Ashish. All rights reserved.</span>
+                <a href="#top">Back to top</a>
             </div>
         </div>
     </footer>
 
-    <script src="main.js"></script>
+<script src="main.js"></script>
 </body>
 </html>

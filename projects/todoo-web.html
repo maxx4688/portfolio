@@ -5,38 +5,40 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ToDoo Web — Project Overview</title>
     <link rel="icon" href="../assets/logo.png" type="image/png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
+    <link rel="preload" href="../assets/fonts/host-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../assets/fonts/anton-400-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../style.css">
     <link rel="stylesheet" href="../pages.css">
     <link rel="stylesheet" href="../motion.css">
-    <script>(function(){var d=document.documentElement;d.classList.add('js');var t;try{t=localStorage.getItem('theme');}catch(e){}if(!t){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}d.setAttribute('data-theme',t);})();</script>
+    <script>(function(){var d=document.documentElement;d.classList.add('js');})();</script>
 </head>
 <body class="project-detail">
     <header class="site-header">
-        <div class="container">
-            <div class="header-bar">
-                <a href="../index.html" class="brand" aria-label="Ashish — home">
-                    <span class="brand-logo" aria-hidden="true"><img src="../assets/logo.png" alt=""></span>
-                </a>
-                <nav class="nav" aria-label="Primary">
-                    <a href="../about.html" class="nav-link">About</a>
-                    <a href="../projects.html" class="nav-link active" aria-current="page">Work</a>
-                    <a href="../contact.html" class="nav-link">Contact</a>
-                </nav>
-                <div class="header-actions">
-                    <button type="button" class="theme-toggle-btn" aria-label="Toggle color theme">
-                        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-                        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
-                    </button>
-                    <a href="mailto:ashish.maxx4688@gmail.com" class="btn btn-primary btn-sm header-cta">Let's talk</a>
-                </div>
-            </div>
+        <div class="header-bar">
+            <a href="../index.html" class="brand" aria-label="Ashish, home">
+                <span class="brand-logo" aria-hidden="true"><img src="../assets/logo.png" alt=""></span>
+                <span class="brand-word" aria-hidden="true">Ashish<span class="brand-dot">.</span></span>
+            </a>
+            <p class="header-note">App developer &amp; designer<br>building apps, websites &amp; brands</p>
+            <p class="header-note"><a href="mailto:ashish.maxx4688@gmail.com">ashish.maxx4688@gmail.com</a><br>Available for new work</p>
+            <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="menu-panel" aria-label="Open menu"><span></span><span></span><span></span></button>
         </div>
     </header>
 
-    <main>
+    <nav class="menu-panel" id="menu-panel" aria-label="Primary">
+        <div class="menu-info">
+            <p><a href="https://github.com/maxx4688" target="_blank" rel="noopener noreferrer">GitHub</a><br><a href="https://x.com/maxx4688" target="_blank" rel="noopener noreferrer">X / Twitter</a><br><a href="https://www.instagram.com/maxx4688" target="_blank" rel="noopener noreferrer">Instagram</a><br><a href="https://www.reddit.com/user/maxx4688" target="_blank" rel="noopener noreferrer">Reddit</a></p>
+            <p><a href="mailto:ashish.maxx4688@gmail.com">ashish.maxx4688@gmail.com</a><br>Available for new work</p>
+        </div>
+        <div class="menu-links"><a href="../index.html"><span class="idx">01</span>Home</a><a href="../about.html"><span class="idx">02</span>About</a><a href="../projects.html" aria-current="page"><span class="idx">03</span>Work</a><a href="../contact.html"><span class="idx">04</span>Contact</a></div>
+        <div class="menu-tools" aria-hidden="true"><span>Flutter</span><span>Dart</span><span>Firebase</span><span>Supabase</span><span>Swift</span><span>Riverpod</span><span>HTML</span><span>CSS</span></div>
+    </nav>
+
+    <nav class="rail-social" aria-label="Social"><a href="https://github.com/maxx4688" target="_blank" rel="noopener noreferrer" aria-label="GitHub">GitHub.</a><a href="https://x.com/maxx4688" target="_blank" rel="noopener noreferrer" aria-label="X / Twitter">X.</a><a href="https://www.instagram.com/maxx4688" target="_blank" rel="noopener noreferrer" aria-label="Instagram">Insta.</a></nav>
+    <span class="rail-cue" aria-hidden="true"><svg viewBox="0 0 16 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1v25M1 19l7 7 7-7"/></svg></span>
+    <a href="../contact.html" class="fab" aria-label="Say hello"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 11V6a2 2 0 0 0-4 0v5"/><path d="M14 10V4a2 2 0 0 0-4 0v6"/><path d="M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-6-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg></a>
+
+<main>
         <a href="../projects.html" class="back-link">← All Projects</a>
 
         <section class="project-hero">
@@ -186,37 +188,26 @@
 
     <footer class="site-footer">
         <div class="container">
-            <div class="footer-grid">
-                <div class="footer-brand">
-                    <a href="../index.html" class="brand"><span class="brand-logo" aria-hidden="true"><img src="../assets/logo.png" alt=""></span><span>Ashish<span class="brand-dot">.</span></span></a>
-                    <p>App Developer &amp; designer crafting calm, considered digital products.</p>
-                </div>
-                <div class="footer-col">
-                    <h4>Pages</h4>
-                    <ul>
-                        <li><a href="../index.html">Home</a></li>
-                        <li><a href="../about.html">About</a></li>
-                        <li><a href="../projects.html">Work</a></li>
-                        <li><a href="../contact.html">Contact</a></li>
-                    </ul>
-                </div>
-                <div class="footer-col">
-                    <h4>Elsewhere</h4>
-                    <ul>
-                        <li><a href="mailto:ashish.maxx4688@gmail.com">Email</a></li>
-                        <li><a href="https://github.com/maxx4688" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-                        <li><a href="https://x.com/maxx4688" target="_blank" rel="noopener noreferrer">X / Twitter</a></li>
-                        <li><a href="https://www.instagram.com/maxx4688" target="_blank" rel="noopener noreferrer">Instagram</a></li>
-                    </ul>
-                </div>
+            <div class="footer-contact">
+                <h2 class="visually-hidden">Contact</h2>
+                <a href="mailto:ashish.maxx4688@gmail.com" class="footer-email">ashish.maxx4688@gmail.com</a>
+                <a href="../contact.html" class="footer-email">Leave me a note</a>
+                <p class="footer-sub">Collaborations, freelance briefs, or a short note about what you're building next. I reply to every message.</p>
             </div>
+            <div class="footer-grid">
+                <div class="footer-col"><ul><li><a href="../index.html">Home</a></li><li><a href="../about.html">About</a></li><li><a href="../projects.html">Work</a></li><li><a href="../contact.html">Contact</a></li></ul></div>
+                <div class="footer-col"><ul><li><a href="https://github.com/maxx4688" target="_blank" rel="noopener noreferrer">GitHub</a></li><li><a href="https://x.com/maxx4688" target="_blank" rel="noopener noreferrer">X / Twitter</a></li><li><a href="https://www.instagram.com/maxx4688" target="_blank" rel="noopener noreferrer">Instagram</a></li><li><a href="https://www.reddit.com/user/maxx4688" target="_blank" rel="noopener noreferrer">Reddit</a></li></ul></div>
+                <div class="footer-col"><p>App developer &amp; designer<br>Building since 2022<br><span class="status-dot">Available for new work</span></p></div>
+            </div>
+            <div class="footer-tools" aria-hidden="true"><span>Flutter</span><span>Dart</span><span>Firebase</span><span>Supabase</span><span>Swift</span><span>Riverpod</span><span>HTML</span><span>CSS</span></div>
             <div class="footer-bottom">
-                <span>&copy; 2026 Ashish. All rights reserved.</span>
-                <span class="status-dot">Available for new work</span>
+                <span>Hand-built with HTML, CSS and JavaScript</span>
+                <span>&copy; 2022 &ndash; 2026 Ashish. All rights reserved.</span>
+                <a href="#top">Back to top</a>
             </div>
         </div>
     </footer>
 
-    <script src="../main.js"></script>
+<script src="../main.js"></script>
 </body>
 </html>

@@ -5,212 +5,216 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ashish — Developer &amp; Designer</title>
     <meta name="description" content="Ashish is a App Developer and designer crafting calm, considered mobile apps, websites and brand systems.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
+    <link rel="preload" href="assets/fonts/host-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/anton-400-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="pages.css">
     <link rel="stylesheet" href="motion.css">
     <link rel="icon" href="assets/logo.png" type="image/png">
-    <script>(function(){var d=document.documentElement;d.classList.add('js');var t;try{t=localStorage.getItem('theme');}catch(e){}if(!t){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}d.setAttribute('data-theme',t);})();</script>
+    <script>(function(){var d=document.documentElement;d.classList.add('js');try{if(!sessionStorage.getItem('loaded')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('is-loading');}catch(e){}})();</script>
 </head>
 <body class="home">
+    <div class="loader" aria-hidden="true">
+        <div class="loader-top">
+            <span class="loader-meta"><strong>Ashish.</strong><br>App developer &amp; designer</span>
+            <span class="loader-meta">Est. &mdash; 2022</span>
+        </div>
+        <div class="loader-bottom">
+            <span class="loader-count">000%</span>
+            <span class="loader-meta">Loading the work</span>
+        </div>
+        <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+    </div>
+</div>
+</div>
+</div>
     <header class="site-header">
-        <div class="container">
-            <div class="header-bar">
-                <a href="index.html" class="brand" aria-label="Ashish — home">
-                    <span class="brand-logo" aria-hidden="true"><img src="assets/logo.png" alt=""></span>
-                </a>
-                <nav class="nav" aria-label="Primary">
-                    <a href="about.html" class="nav-link">About</a>
-                    <a href="projects.html" class="nav-link">Work</a>
-                    <a href="contact.html" class="nav-link">Contact</a>
-                </nav>
-                <div class="header-actions">
-                    <button type="button" class="theme-toggle-btn" aria-label="Toggle color theme">
-                        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-                        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
-                    </button>
-                    <a href="mailto:ashish.maxx4688@gmail.com" class="btn btn-primary btn-sm header-cta">Let's talk</a>
-                </div>
-            </div>
+        <div class="header-bar">
+            <a href="index.html" class="brand" aria-label="Ashish, home">
+                <span class="brand-logo" aria-hidden="true"><img src="assets/logo.png" alt=""></span>
+                <span class="brand-word" aria-hidden="true">Ashish<span class="brand-dot">.</span></span>
+            </a>
+            <p class="header-note">App developer &amp; designer<br>building apps, websites &amp; brands</p>
+            <p class="header-note"><a href="mailto:ashish.maxx4688@gmail.com">ashish.maxx4688@gmail.com</a><br>Available for new work</p>
+            <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="menu-panel" aria-label="Open menu"><span></span><span></span><span></span></button>
         </div>
     </header>
 
-    <main>
-        <section class="hero container">
-            <div class="hero-badge reveal"><span class="status-dot">Available for freelance &amp; collaborations</span></div>
-            <p class="hero-name reveal">Hi, I'm <em>Ashish</em></p>
-            <h1 class="hero-title reveal">Crafting calm, <em>considered</em> digital products.</h1>
-            <p class="lead reveal">I'm a App Developer and designer building mobile apps, websites and brand systems with fewer parts, clearer purpose and details that hold up when you look closely.</p>
-            <div class="hero-actions reveal">
-                <a href="projects.html" class="btn btn-primary">View selected work
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-                </a>
-                <a href="contact.html" class="btn btn-ghost">Get in touch</a>
+    <nav class="menu-panel" id="menu-panel" aria-label="Primary">
+        <div class="menu-info">
+            <p><a href="https://github.com/maxx4688" target="_blank" rel="noopener noreferrer">GitHub</a><br><a href="https://x.com/maxx4688" target="_blank" rel="noopener noreferrer">X / Twitter</a><br><a href="https://www.instagram.com/maxx4688" target="_blank" rel="noopener noreferrer">Instagram</a><br><a href="https://www.reddit.com/user/maxx4688" target="_blank" rel="noopener noreferrer">Reddit</a></p>
+            <p><a href="mailto:ashish.maxx4688@gmail.com">ashish.maxx4688@gmail.com</a><br>Available for new work</p>
+        </div>
+        <div class="menu-links"><a href="index.html" aria-current="page"><span class="idx">01</span>Home</a><a href="about.html"><span class="idx">02</span>About</a><a href="projects.html"><span class="idx">03</span>Work</a><a href="contact.html"><span class="idx">04</span>Contact</a></div>
+        <div class="menu-tools" aria-hidden="true"><span>Flutter</span><span>Dart</span><span>Firebase</span><span>Supabase</span><span>Swift</span><span>Riverpod</span><span>HTML</span><span>CSS</span></div>
+    </nav>
+
+    <nav class="rail-social" aria-label="Social"><a href="https://github.com/maxx4688" target="_blank" rel="noopener noreferrer" aria-label="GitHub">GitHub.</a><a href="https://x.com/maxx4688" target="_blank" rel="noopener noreferrer" aria-label="X / Twitter">X.</a><a href="https://www.instagram.com/maxx4688" target="_blank" rel="noopener noreferrer" aria-label="Instagram">Insta.</a></nav>
+    <span class="rail-cue" aria-hidden="true"><svg viewBox="0 0 16 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1v25M1 19l7 7 7-7"/></svg></span>
+    <a href="contact.html" class="fab" aria-label="Say hello"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 11V6a2 2 0 0 0-4 0v5"/><path d="M14 10V4a2 2 0 0 0-4 0v6"/><path d="M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-6-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg></a>
+    <main id="main">
+        <section class="hero" id="top">
+            <div class="orbs" aria-hidden="true"><span class="orb" style="--size:520px;left:-210px;top:30%;--speed:0.12"></span><span class="orb" style="--size:300px;left:7%;top:72%;--speed:0.28"></span><span class="orb" style="--size:380px;right:-150px;top:8%;--speed:0.2"></span></div>
+            <div class="hero-inner">
+                <h1 class="hero-title"><span class="display">Considered</span> <span class="script">digital products</span></h1>
+                <p class="hero-est">Ashish &mdash; App developer &amp; designer &mdash; Est. 2022</p>
             </div>
-            <dl class="hero-stats reveal">
-                <div><dt>Building since</dt><dd>2022</dd></div>
-                <div><dt>Projects</dt><dd>08 shipped &amp; in progress</dd></div>
-                <div><dt>Focus</dt><dd>Flutter · Graphics</dd></div>
-            </dl>
         </section>
 
-        <section class="showreel container reveal" aria-label="Showreel">
-            <div class="showreel-frame">
-                <video class="home-video-el" autoplay muted loop playsinline preload="metadata">
+        <section class="reel container" aria-label="Showreel">
+            <div class="reel-frame">
+                <video class="home-video-el" autoplay muted loop playsinline preload="metadata" poster="assets/home/todoo-film.jpg">
                     <source src="assets/todoo/todoo_ad.mp4" type="video/mp4">
                 </video>
-                <div class="showreel-caption">
-                    <p class="eyebrow">Showreel</p>
-                    <p>To doo — product film</p>
-                </div>
+                <p class="reel-caption">To doo<span>Product film</span></p>
                 <button type="button" class="icon-btn home-video-mute" aria-label="Unmute video" aria-pressed="false">
-                    <svg class="icon-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M23 9l-6 6M17 9l6 6"/></svg>
-                    <svg class="icon-sound" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>
+                    <svg class="icon-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M23 9l-6 6M17 9l6 6"/></svg>
+                    <svg class="icon-sound" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>
                 </button>
             </div>
         </section>
 
-        <section class="section container">
-            <div class="section-head reveal">
-                <div>
-                    <p class="eyebrow">Selected work</p>
-                    <h2 class="section-title">Recent projects</h2>
-                </div>
-                <a href="projects.html" class="link-arrow">All projects <span aria-hidden="true">→</span></a>
-            </div>
-
-            <div class="work-grid">
-                <a href="projects/havencraft.html" class="work-card work-card--wide reveal">
-                    <div class="work-media">
-                        <img src="assets/havencraft/hero.png" alt="Haven Craft website hero section" loading="lazy">
-                        <span class="work-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
-                    </div>
-                    <div class="work-info">
-                        <div><h3>Haven Craft</h3><p>Elegance-first wallpaper brand website</p></div>
-                        <span class="work-year">Web</span>
-                    </div>
-                </a>
-
-                <a href="projects/to-doo.html" class="work-card work-card--narrow reveal">
-                    <div class="work-media work-media--contain" style="--tint: linear-gradient(135deg, #38bdf8, #1d4ed8)">
-                        <img src="assets/todoo/to_doo.png" alt="To doo app icon" loading="lazy">
-                        <span class="work-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
-                    </div>
-                    <div class="work-info">
-                        <div><h3>To doo</h3><p>Notes &amp; tasks app for Android</p></div>
-                        <span class="work-year">Flutter</span>
-                    </div>
-                </a>
-
-                <a href="projects/dotpng.html" class="work-card work-card--narrow reveal">
-                    <div class="work-media">
-                        <img src="assets/dot/promo_dot.png" alt="DotPNG wallpaper app promotional artwork" loading="lazy">
-                        <span class="work-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
-                    </div>
-                    <div class="work-info">
-                        <div><h3>DotPNG</h3><p>Curated wallpaper app</p></div>
-                        <span class="work-year">Flutter · Swift</span>
-                    </div>
-                </a>
-
-                <a href="projects/todoo-web.html" class="work-card work-card--wide reveal">
-                    <div class="work-media">
-                        <img src="assets/todoo/web/features.png" alt="ToDoo web app features page" loading="lazy">
-                        <span class="work-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
-                    </div>
-                    <div class="work-info">
-                        <div><h3>ToDoo Web</h3><p>Cloud-synced notes &amp; to-do workspace</p></div>
-                        <span class="work-year">Web</span>
-                    </div>
-                </a>
-            </div>
+        <section class="section container" aria-label="Introduction">
+            <p class="statement">I'm Ashish, an app developer and designer. I build mobile apps, websites and brand systems with the discipline of handcrafted machines: fewer parts, clearer purpose, and calm interfaces that stay out of the way.</p>
+            <div class="statement-foot reveal"><a href="about.html" class="btn">About me <svg viewBox="0 0 26 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 7h23M18 1l6 6-6 6"/></svg></a></div>
         </section>
 
-        <section class="section container">
-            <div class="section-head reveal">
-                <div>
-                    <p class="eyebrow">What I do</p>
-                    <h2 class="section-title">Design and engineering, <em>in one pair of hands.</em></h2>
+        <section class="section container" aria-labelledby="work-title">
+            <h2 id="work-title" class="visually-hidden">Selected work</h2>
+            <div class="work-rows">
+                <div class="work-row reveal">
+                    <article class="work-item">
+                        <a href="projects/dotpng.html" class="work-media" tabindex="-1" aria-hidden="true"><img src="assets/home/dotpng.jpg" alt="" loading="lazy"></a>
+                        <div class="work-caption">
+                            <h3><a href="projects/dotpng.html">DotPNG</a></h3>
+                            <p>A curated wallpaper app focused on craft, colour and calm</p>
+                            <span class="work-tag">Flutter &middot; Swift</span>
+                            <a href="projects/dotpng.html" class="arrow-link" aria-hidden="true" tabindex="-1"><svg class="arrow" viewBox="0 0 26 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 7h23M18 1l6 6-6 6"/></svg></a>
+                        </div>
+                    </article>
+                    <article class="work-item">
+                        <a href="projects/havencraft.html" class="work-media" tabindex="-1" aria-hidden="true"><img src="assets/home/havencraft.jpg" alt="" loading="lazy"></a>
+                        <div class="work-caption">
+                            <h3><a href="projects/havencraft.html">Haven Craft</a></h3>
+                            <p>An elegance-first wallpaper brand website</p>
+                            <span class="work-tag">Website &middot; Live</span>
+                            <a href="projects/havencraft.html" class="arrow-link" aria-hidden="true" tabindex="-1"><svg class="arrow" viewBox="0 0 26 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 7h23M18 1l6 6-6 6"/></svg></a>
+                        </div>
+                    </article>
+                </div>
+                <div class="work-row is-offset reveal">
+                    <article class="work-item">
+                        <a href="projects/todoo-web.html" class="work-media" tabindex="-1" aria-hidden="true"><img src="assets/home/todoo-web.jpg" alt="" loading="lazy"></a>
+                        <div class="work-caption">
+                            <h3><a href="projects/todoo-web.html">ToDoo Web</a></h3>
+                            <p>Notes and to-dos in a calm, cloud-synced workspace</p>
+                            <span class="work-tag">Website &middot; Live</span>
+                            <a href="projects/todoo-web.html" class="arrow-link" aria-hidden="true" tabindex="-1"><svg class="arrow" viewBox="0 0 26 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 7h23M18 1l6 6-6 6"/></svg></a>
+                        </div>
+                    </article>
+                    <article class="work-item">
+                        <a href="projects/to-doo.html" class="work-media" tabindex="-1" aria-hidden="true"><img src="assets/home/todoo-film.jpg" alt="" loading="lazy"></a>
+                        <div class="work-caption">
+                            <h3><a href="projects/to-doo.html">To doo</a></h3>
+                            <p>Capture daily notes and tasks with clarity and speed</p>
+                            <span class="work-tag">Android &middot; Flutter</span>
+                            <a href="projects/to-doo.html" class="arrow-link" aria-hidden="true" tabindex="-1"><svg class="arrow" viewBox="0 0 26 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 7h23M18 1l6 6-6 6"/></svg></a>
+                        </div>
+                    </article>
+                </div>
+                <div class="work-row reveal">
+                    <article class="work-item">
+                        <a href="projects/telz.html" class="work-media work-media--stage" style="--stage:radial-gradient(60% 60% at 50% 48%, rgba(251,183,31,.22), transparent 70%), #151d27" tabindex="-1" aria-hidden="true"><img src="assets/telz/Icon.png" alt="" loading="lazy"></a>
+                        <div class="work-caption">
+                            <h3><a href="projects/telz.html">Telz</a></h3>
+                            <p>A clean, minimal chat app with real-time messages</p>
+                            <span class="work-tag">Android &middot; Beta</span>
+                            <a href="projects/telz.html" class="arrow-link" aria-hidden="true" tabindex="-1"><svg class="arrow" viewBox="0 0 26 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 7h23M18 1l6 6-6 6"/></svg></a>
+                        </div>
+                    </article>
+                    <article class="work-item">
+                        <a href="projects/dotttf.html" class="work-media work-media--stage" style="--stage:radial-gradient(60% 60% at 50% 48%, rgba(59,130,246,.26), transparent 70%), #0a0a0c" tabindex="-1" aria-hidden="true"><img src="assets/dotttf/DotTTF.png" alt="" loading="lazy"></a>
+                        <div class="work-caption">
+                            <h3><a href="projects/dotttf.html">DotTTF</a></h3>
+                            <p>Preview any font instantly, right in the browser</p>
+                            <span class="work-tag">Web tool &middot; Live</span>
+                            <a href="projects/dotttf.html" class="arrow-link" aria-hidden="true" tabindex="-1"><svg class="arrow" viewBox="0 0 26 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 7h23M18 1l6 6-6 6"/></svg></a>
+                        </div>
+                    </article>
                 </div>
             </div>
-            <div class="services">
+            <div class="work-more reveal"><a href="projects.html" class="btn">View all work <svg viewBox="0 0 26 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 7h23M18 1l6 6-6 6"/></svg></a></div>
+        </section>
+
+        <div class="marquee" aria-hidden="true">
+            <div class="marquee-track"><ul><li>Flutter</li><li>Dart</li><li>Firebase</li><li>Supabase</li><li>Swift</li><li>Riverpod</li><li>HTML</li><li>CSS</li><li>JavaScript</li><li>React</li><li>Figma</li><li>Illustrator</li></ul><ul><li>Flutter</li><li>Dart</li><li>Firebase</li><li>Supabase</li><li>Swift</li><li>Riverpod</li><li>HTML</li><li>CSS</li><li>JavaScript</li><li>React</li><li>Figma</li><li>Illustrator</li></ul></div>
+        </div>
+
+        <section class="section container" aria-labelledby="services-title">
+            <h2 id="services-title" class="visually-hidden">What I do</h2>
+            <ul class="services-list reveal">
+                <li>Mobile Apps<span class="idx">01</span></li>
+                <li>Websites<span class="idx">02</span></li>
+                <li>Web Tools<span class="idx">03</span></li>
+                <li>UI &amp; UX Design<span class="idx">04</span></li>
+                <li>Logos &amp; Brand Systems<span class="idx">05</span></li>
+                <li>Motion Design<span class="idx">06</span></li>
+                <li>Backend &amp; Cloud Sync<span class="idx">07</span></li>
+            </ul>
+            <div class="services-detail">
                 <article class="service reveal">
-                    <span class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></span>
                     <h3>Mobile apps</h3>
                     <p>Cross-platform Flutter apps with clean architecture, cloud sync and interfaces tuned for one-handed, everyday use.</p>
                     <ul class="chips"><li>Flutter</li><li>Dart</li><li>Firebase</li><li>Supabase</li></ul>
                 </article>
                 <article class="service reveal">
-                    <span class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M2 9h20M6 6.5h.01M9 6.5h.01"/></svg></span>
                     <h3>Websites</h3>
-                    <p>Hand-built, framework-free sites with editorial typography, considered motion and fast, accessible markup.</p>
+                    <p>Hand-built, framework-free sites with clear typography, considered motion and fast, accessible markup.</p>
                     <ul class="chips"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
                 </article>
                 <article class="service reveal">
-                    <span class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.6 7.6"/><circle cx="11" cy="11" r="2"/></svg></span>
                     <h3>UI &amp; brand design</h3>
-                    <p>Interface design, logos and visual systems — from first sketch in Figma to polished, production-ready assets.</p>
+                    <p>Interface design, logos and visual systems, from first sketch in Figma to polished, production-ready assets.</p>
                     <ul class="chips"><li>Figma</li><li>Illustrator</li><li>Motion</li></ul>
                 </article>
             </div>
+            <div class="statement-foot reveal"><a href="contact.html" class="btn">Start a project <svg viewBox="0 0 26 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 7h23M18 1l6 6-6 6"/></svg></a></div>
         </section>
 
-        <section class="section container">
-            <p class="eyebrow reveal">Approach</p>
-            <p class="statement reveal">I build digital products with the discipline of handcrafted machines — <span class="muted">fewer parts, clearer purpose, and calm interfaces that stay out of the way.</span></p>
-            <div class="statement-foot reveal">
-                <a href="about.html" class="link-arrow">More about me <span aria-hidden="true">→</span></a>
+        <section class="section container" aria-labelledby="journey-title">
+            <h2 id="journey-title" class="journey-title reveal">From an HR specialization to shipping production apps.</h2>
+            <div class="journey-grid">
+                <div class="journey-year reveal"><span class="display">2022</span><p>Started exploring Flutter and Dart.</p></div>
+                <div class="journey-year reveal"><span class="display">2023</span><p>Built my first working Android app with a database and APIs.</p></div>
+                <div class="journey-year reveal"><span class="display">2024</span><p>Landed my first developer job as an App Developer.</p></div>
+                <div class="journey-year reveal"><span class="display">2025</span><p>Focused on app reliability with neat, polished interfaces.</p></div>
             </div>
-        </section>
-
-        <section class="section container">
-            <div class="cta-panel reveal">
-                <p class="eyebrow">Next</p>
-                <h2>Have a project in mind? <em>Let's talk.</em></h2>
-                <p>Collaborations, freelance briefs, or a short note about what you're building next — I'd love to hear about it.</p>
-                <div class="hero-actions">
-                    <a href="mailto:ashish.maxx4688@gmail.com" class="btn btn-primary">Start a conversation</a>
-                    <a href="projects.html" class="btn btn-ghost">Browse projects</a>
-                </div>
-            </div>
+            <div class="statement-foot reveal"><a href="about.html#journey" class="btn">My story <svg viewBox="0 0 26 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 7h23M18 1l6 6-6 6"/></svg></a></div>
         </section>
     </main>
 
     <footer class="site-footer">
         <div class="container">
-            <div class="footer-grid">
-                <div class="footer-brand">
-                    <a href="index.html" class="brand"><span class="brand-logo" aria-hidden="true"><img src="assets/logo.png" alt=""></span><span>Ashish<span class="brand-dot">.</span></span></a>
-                    <p>App Developer &amp; designer crafting calm, considered digital products.</p>
-                </div>
-                <div class="footer-col">
-                    <h4>Pages</h4>
-                    <ul>
-                        <li><a href="index.html">Home</a></li>
-                        <li><a href="about.html">About</a></li>
-                        <li><a href="projects.html">Work</a></li>
-                        <li><a href="contact.html">Contact</a></li>
-                    </ul>
-                </div>
-                <div class="footer-col">
-                    <h4>Elsewhere</h4>
-                    <ul>
-                        <li><a href="mailto:ashish.maxx4688@gmail.com">Email</a></li>
-                        <li><a href="https://github.com/maxx4688" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-                        <li><a href="https://x.com/maxx4688" target="_blank" rel="noopener noreferrer">X / Twitter</a></li>
-                        <li><a href="https://www.instagram.com/maxx4688" target="_blank" rel="noopener noreferrer">Instagram</a></li>
-                    </ul>
-                </div>
+            <div class="footer-contact">
+                <h2 class="visually-hidden">Contact</h2>
+                <a href="mailto:ashish.maxx4688@gmail.com" class="footer-email">ashish.maxx4688@gmail.com</a>
+                <a href="contact.html" class="footer-email">Leave me a note</a>
+                <p class="footer-sub">Collaborations, freelance briefs, or a short note about what you're building next. I reply to every message.</p>
             </div>
+            <div class="footer-grid">
+                <div class="footer-col"><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="projects.html">Work</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+                <div class="footer-col"><ul><li><a href="https://github.com/maxx4688" target="_blank" rel="noopener noreferrer">GitHub</a></li><li><a href="https://x.com/maxx4688" target="_blank" rel="noopener noreferrer">X / Twitter</a></li><li><a href="https://www.instagram.com/maxx4688" target="_blank" rel="noopener noreferrer">Instagram</a></li><li><a href="https://www.reddit.com/user/maxx4688" target="_blank" rel="noopener noreferrer">Reddit</a></li></ul></div>
+                <div class="footer-col"><p>App developer &amp; designer<br>Building since 2022<br><span class="status-dot">Available for new work</span></p></div>
+            </div>
+            <div class="footer-tools" aria-hidden="true"><span>Flutter</span><span>Dart</span><span>Firebase</span><span>Supabase</span><span>Swift</span><span>Riverpod</span><span>HTML</span><span>CSS</span></div>
             <div class="footer-bottom">
-                <span>&copy; 2026 Ashish. All rights reserved.</span>
-                <span class="status-dot">Available for new work</span>
+                <span>Hand-built with HTML, CSS and JavaScript</span>
+                <span>&copy; 2022 &ndash; 2026 Ashish. All rights reserved.</span>
+                <a href="#top">Back to top</a>
             </div>
         </div>
     </footer>
 
-    <script src="main.js"></script>
+<script src="main.js"></script>
 </body>
 </html>
