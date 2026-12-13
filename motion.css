@@ -1,0 +1,48 @@
+/* ==========================================================================
+   Motion — one grammar: content rises out of a soft blur, staggered by row.
+   Content is visible by default; only .js pages hide it before reveal.
+   ========================================================================== */
+
+.js .reveal {
+    opacity: 0;
+    transform: translate3d(0, 48px, 0);
+    filter: blur(6px);
+    transition:
+        opacity 0.9s var(--ease) var(--stagger, 0s),
+        transform 1.2s var(--ease) var(--stagger, 0s),
+        filter 0.9s var(--ease) var(--stagger, 0s);
+}
+.js .reveal.visible { opacity: 1; transform: none; filter: none; }
+
+/* Images unmask from the bottom edge */
+.js .reveal .work-media,
+.js .reveal.project-poster-main {
+    clip-path: inset(18% 0 0 0);
+    transition: clip-path 1.3s var(--ease) var(--stagger, 0s);
+}
+.js .reveal.visible .work-media,
+.js .reveal.visible.project-poster-main { clip-path: inset(0 0 0 0); }
+
+/* Hero: the shout drops in line by line once the loader lifts */
+.js .hero-title .display,
+.js .hero-title .script,
+.js .hero-est,
+.js .hero-intro {
+    opacity: 0;
+    transform: translate3d(0, 60px, 0);
+    transition: opacity 1s var(--ease), transform 1.4s var(--ease);
+}
+.js .hero-title .script { transform: translate3d(0, 60px, 0) rotate(-4deg); }
+.js .is-ready .hero-title .display { opacity: 1; transform: none; }
+.js .is-ready .hero-title .script { opacity: 1; transform: rotate(-4deg); transition-delay: 0.2s; }
+.js .is-ready .hero-est { opacity: 1; transform: none; transition-delay: 0.4s; }
+.js .is-ready .hero-intro { opacity: 1; transform: none; transition-delay: 0.5s; }
+
+@media (prefers-reduced-motion: reduce) {
+    .js .reveal, .js .reveal .work-media, .js .reveal.project-poster-main,
+    .js .hero-title .display, .js .hero-title .script, .js .hero-est, .js .hero-intro {
+        opacity: 1 !important; transform: none !important; filter: none !important; clip-path: none !important;
+    }
+    .js .hero-title .script { transform: rotate(-4deg) !important; }
+    .js .statement .w { opacity: 1 !important; filter: none !important; }
+}
