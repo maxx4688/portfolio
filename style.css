@@ -20,11 +20,28 @@
     unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 @font-face {
-    font-family: "Anton";
+    font-family: "CCS Wakatobi";
     font-style: normal;
     font-weight: 400;
     font-display: swap;
-    src: url("assets/fonts/anton-400-latin.woff2") format("woff2");
+    size-adjust: 174%; /* its capitals are drawn small; this makes them fill the em like a usual display face */
+    src: url("assets/fonts/ccs_wakatobi/ccs-wakatobi-regular.woff2") format("woff2");
+}
+@font-face {
+    font-family: "CCS Wakatobi";
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    size-adjust: 174%;
+    src: url("assets/fonts/ccs_wakatobi/ccs-wakatobi-semibold.woff2") format("woff2");
+}
+@font-face {
+    font-family: "CCS Wakatobi";
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    size-adjust: 174%;
+    src: url("assets/fonts/ccs_wakatobi/ccs-wakatobi-bold.woff2") format("woff2");
 }
 @font-face {
     font-family: "Damion";
@@ -53,7 +70,7 @@
     --on-accent: #0e141b;
 
     --font-sans: "Host Grotesk", "Helvetica Neue", Arial, sans-serif;
-    --font-display: "Anton", "Impact", sans-serif;
+    --font-display: "CCS Wakatobi", "Impact", sans-serif;
     --font-script: "Damion", cursive;
     --font-serif: var(--font-sans);
     --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
@@ -445,27 +462,22 @@ body.menu-open .fab { transform: scale(0); }
     70%, 100% { box-shadow: 0 0 0 8px rgba(255, 255, 31, 0); }
 }
 
-/* ── Loader (home, first visit per session) ────────────────────────────── */
+/* ── Loader (home): a small word decodes, then grows onto the hero word ── */
 .loader {
     position: fixed;
     inset: 0;
     z-index: 1000;
     display: none;
-    flex-direction: column;
-    justify-content: space-between;
-    padding: 34px clamp(20px, 3.8vw, 55px);
-    background: var(--bg-deep);
-    color: var(--text);
+    overflow: hidden;
+    background: var(--bg);
 }
-html.is-loading .loader { display: flex; }
-html.is-loading body { overflow: hidden; }
-.loader-top, .loader-bottom { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; }
-.loader-meta { font-size: 0.8rem; color: var(--muted); line-height: 1.45; }
-.loader-meta strong { color: var(--text); font-weight: 400; }
-.loader-count { font-family: var(--font-display); font-size: clamp(6rem, 24vw, 22rem); line-height: 0.8; letter-spacing: 0; }
-.loader-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: var(--surface); }
-.loader-bar-fill { height: 100%; background: var(--accent); transform-origin: left; transform: scaleX(var(--p, 0)); }
-.loader.is-done { clip-path: inset(0 0 100% 0); transition: clip-path 0.9s var(--ease-in-out); }
+html.is-loading { overflow: hidden; scrollbar-gutter: stable; }
+html.is-loading .loader { display: block; }
+.loader.is-growing { background: transparent; transition: background-color 0.9s var(--ease-in-out) 0.25s; }
+.loader.is-fading { opacity: 0; transition: opacity 0.6s ease; }
+/* Laid out at the hero word's final size and scaled down, so it lands pixel for pixel */
+.loader-word { position: absolute; white-space: nowrap; }
+.loader-word span { position: absolute; top: 0; display: flex; justify-content: center; }
 
 /* ── Footer ────────────────────────────────────────────────────────────── */
 .site-footer {
@@ -525,6 +537,58 @@ html.is-loading body { overflow: hidden; }
     color: var(--text);
 }
 .footer-bottom a { text-decoration: underline; text-underline-offset: 2px; }
+
+/* ── Cursor (mouse only, built in main.js): a ring that shows as the negative
+   of whatever is under it, and a solid badge over images that open something ── */
+.cursor {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 2000;
+    pointer-events: none;
+    mix-blend-mode: difference;
+    opacity: 0;
+    will-change: transform;
+    transition: opacity 0.25s ease;
+}
+.cursor.is-on { opacity: 1; }
+.cursor.is-label { mix-blend-mode: normal; }
+.cursor-ring, .cursor-plus, .cursor-label { position: absolute; left: 0; top: 0; }
+.cursor-ring {
+    width: 18px;
+    height: 18px;
+    margin: -9px 0 0 -9px;
+    border: 1.5px solid #fff;
+    border-radius: 50%;
+    transition: transform 0.45s var(--ease), background-color 0.3s ease, border-color 0.3s ease;
+}
+.cursor-plus {
+    width: 9px;
+    height: 9px;
+    margin: -4.5px 0 0 -4.5px;
+    background:
+        linear-gradient(#fff, #fff) center / 1.5px 9px no-repeat,
+        linear-gradient(#fff, #fff) center / 9px 1.5px no-repeat;
+    transition: opacity 0.2s ease;
+}
+.cursor-label {
+    transform: translate(-50%, -50%);
+    font-size: 0.8rem;
+    line-height: 1;
+    white-space: nowrap;
+    color: var(--on-accent);
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+.cursor.is-down .cursor-ring { transform: scale(0.82); }
+.cursor.is-link .cursor-ring { transform: scale(1.65); }
+.cursor.is-link.is-down .cursor-ring { transform: scale(1.4); }
+.cursor.is-label .cursor-ring { transform: scale(5.2); background-color: var(--accent); border-color: var(--accent); }
+.cursor.is-label.is-down .cursor-ring { transform: scale(4.7); }
+.cursor.is-link .cursor-plus, .cursor.is-label .cursor-plus { opacity: 0; }
+.cursor.is-label .cursor-label { opacity: 1; }
+html.has-cursor, html.has-cursor * { cursor: none !important; }
+html.has-cursor :is(input:not([type="radio"], [type="checkbox"]), textarea) { cursor: text !important; }
 
 /* ── Responsive chrome ─────────────────────────────────────────────────── */
 @media (max-width: 960px) {

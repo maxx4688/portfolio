@@ -3,29 +3,268 @@ document.addEventListener('DOMContentLoaded', () => {
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-    /* ── Loader: counts to 100 on the first visit of a session ──────── */
-    const loader = document.querySelector('.loader');
-    const markReady = () => document.body.classList.add('is-ready');
-    if (loader && root.classList.contains('is-loading')) {
-        const count = loader.querySelector('.loader-count');
-        const start = performance.now();
-        const duration = 1600;
-        const tick = (now) => {
-            const t = Math.min(1, (now - start) / duration);
-            const eased = 1 - Math.pow(1 - t, 3);
-            const value = Math.round(eased * 100);
-            count.textContent = `${String(value).padStart(3, '0')}%`;
-            loader.style.setProperty('--p', eased.toFixed(3));
-            if (t < 1) { requestAnimationFrame(tick); return; }
-            try { sessionStorage.setItem('loaded', '1'); } catch (e) {}
-            loader.classList.add('is-done');
-            setTimeout(markReady, 250);
-            setTimeout(() => { root.classList.remove('is-loading'); loader.remove(); }, 950);
+    /* ── Titles: letters near the pointer grow bolder and wider, the rest make room ── */
+    const weighTitle = (word) => {
+        const SPREAD = 0.9;   // how many letters either side feel the pull
+        const STRETCH = 1.1;  // extra share of the width for the letter under the pointer
+        const FOLLOW = 95;    // ms, smoothing while following the pointer
+        const RELEASE = 260;  // ms, smoothing while settling back
+        const BOLD = 0.0348;  // em a letter gains in width at full bold (see .weight-letters)
+
+        const size = parseFloat(getComputedStyle(word).fontSize);
+        const node = word.firstChild;
+        const text = node.data;
+
+        // Measured in em before splitting, so kerning and later resizes are covered.
+        const range = document.createRange();
+        const widths = [...text].map((_, i) => {
+            range.setStart(node, i);
+            range.setEnd(node, i + 1);
+            return range.getBoundingClientRect().width / size;
+        });
+        const total = widths.reduce((a, b) => a + b, 0);
+        let edge = 0;
+        const centers = widths.map((w) => { edge += w; return edge - w / 2; });
+
+        const label = document.createElement('span');
+        label.className = 'visually-hidden';
+        label.textContent = text;
+        const row = document.createElement('span');
+        row.className = 'weight-letters';
+        row.setAttribute('aria-hidden', 'true');
+        const letters = [...text].map((ch, i) => {
+            const el = row.appendChild(document.createElement('span'));
+            el.textContent = ch;
+            el.style.width = `${widths[i]}em`;
+            return el;
+        });
+        word.replaceChildren(label, row);
+
+        const rest = widths.map(() => 0);
+        let current = rest.slice();
+        let target = rest;
+        let frame = 0;
+        let last = 0;
+
+        const render = () => {
+            const shares = widths.map((w, i) => w * (1 + STRETCH * current[i]));
+            const fit = total / shares.reduce((a, b) => a + b, 0);
+            let x = 0;
+            letters.forEach((el, i) => {
+                const pull = current[i];
+                const width = shares[i] * fit;
+                const drawn = widths[i] + BOLD * pull;
+                const shift = x + width / 2 - centers[i];
+                el.style.transform = pull || fit !== 1 ? `translate(${shift.toFixed(4)}em, ${(-BOLD / 2 * pull).toFixed(4)}em) scaleX(${(width / drawn).toFixed(4)})` : '';
+                el.style.setProperty('--weight', pull.toFixed(3));
+                x += width;
+            });
         };
+        const step = (now) => {
+            const k = 1 - Math.exp(-Math.min(50, now - last) / (target === rest ? RELEASE : FOLLOW));
+            last = now;
+            let moving = false;
+            current = current.map((v, i) => {
+                const gap = target[i] - v;
+                if (Math.abs(gap) < 0.001) return target[i];
+                moving = true;
+                return v + gap * k;
+            });
+            render();
+            frame = moving ? requestAnimationFrame(step) : 0;
+        };
+        const aim = (next) => {
+            target = next;
+            if (!frame) { last = performance.now(); frame = requestAnimationFrame(step); }
+        };
+
+        const title = word.closest('h1');
+        const unit = total / letters.length;
+        const follow = (e) => {
+            const x = (e.clientX - row.getBoundingClientRect().left) / parseFloat(getComputedStyle(word).fontSize);
+            aim(centers.map((c) => Math.exp(-(((x - c) / unit) ** 2) / (2 * SPREAD ** 2))));
+        };
+        title.addEventListener('pointermove', follow);
+        title.addEventListener('pointerdown', follow);
+        title.addEventListener('pointerleave', () => aim(rest));
+        title.addEventListener('pointercancel', () => aim(rest));
+    };
+    const weighTitles = () => {
+        if (reducedMotion || !document.fonts) return;
+        const words = document.querySelectorAll('.hero-title .display, .page-title .display');
+        if (!words.length) return;
+        document.fonts.load('1em "CCS Wakatobi"')
+            .then((faces) => { if (faces.length) words.forEach(weighTitle); })
+            .catch(() => {});
+    };
+
+    /* ── Intro: a small word counts up, decodes, then grows onto the hero word ── */
+    const loader = document.querySelector('.loader');
+    const heroWord = document.querySelector('.hero-title .display');
+    const markReady = () => document.body.classList.add('is-ready');
+
+    const playIntro = () => {
+        const COUNT = 1800;    // counter reaches 100
+        const DECODE = 750;    // characters settle into the word
+        const HOLD = 350;      // the small word rests
+        const GROW = 1300;     // it grows onto the hero word
+        const FLICKER = 85;    // average time between character changes
+        const MAX_WAIT = 4000; // stop waiting for a slow page after this
+
+        const box = loader.querySelector('.loader-word');
+        const letters = [...heroWord.textContent.trim().toUpperCase()];
+        const n = letters.length;
+        const slots = letters.map(() => box.appendChild(document.createElement('span')));
+        const clamp01 = (v) => Math.min(1, Math.max(0, v));
+        const easeOut = (t) => 1 - Math.pow(1 - t, 3);
+        const easeInOut = (t) => (t < 0.5 ? 8 * t ** 4 : 1 - Math.pow(-2 * t + 2, 4) / 2);
+
+        // Narrow letters only flicker through narrow characters, so slots never collide.
+        const pools = letters.map((l) => (l === 'I' ? 'I1!' : 'ABCDEFGHKNOPRSTUVXYZ023456789'));
+        const nextFlip = letters.map(() => 0);
+        const setChar = (i, ch) => { if (slots[i].textContent !== ch) slots[i].textContent = ch; };
+        const flicker = (i, now) => {
+            if (now < nextFlip[i]) return;
+            setChar(i, pools[i][Math.floor(Math.random() * pools[i].length)]);
+            nextFlip[i] = now + FLICKER * (0.6 + Math.random() * 0.9);
+        };
+        const settleAt = letters.map((_, i) => 0.2 + 0.65 * (i / Math.max(1, n - 1)) + Math.random() * 0.15);
+
+        // Copy the hero word's box and the exact position of each of its letters.
+        let target;
+        let startScale = 1;
+        const measure = () => {
+            target = heroWord.getBoundingClientRect();
+            const style = getComputedStyle(heroWord);
+            box.style.cssText = `left:${target.left}px;top:${target.top}px;width:${target.width}px;height:${target.height}px;font-size:${style.fontSize}`;
+            const node = heroWord.firstChild;
+            const offset = node.data.length - node.data.trimStart().length;
+            const range = document.createRange();
+            slots.forEach((slot, i) => {
+                range.setStart(node, offset + i);
+                range.setEnd(node, offset + i + 1);
+                const r = range.getBoundingClientRect();
+                slot.style.left = `${r.left - target.left}px`;
+                slot.style.width = `${r.width}px`;
+            });
+            const ctx = document.createElement('canvas').getContext('2d');
+            ctx.font = `${style.fontSize} ${style.fontFamily}`;
+            const capHeight = ctx.measureText('H').actualBoundingBoxAscent || parseFloat(style.fontSize) * 0.86;
+            startScale = Math.min(54, Math.max(26, window.innerWidth * 0.045)) / capHeight;
+        };
+        // 0 = small, centred in the viewport; 1 = exactly on the hero word
+        const place = (p) => {
+            const dx = (loader.clientWidth / 2 - (target.left + target.width / 2)) * (1 - p);
+            const dy = (loader.clientHeight / 2 - (target.top + target.height / 2)) * (1 - p);
+            box.style.transform = `translate(${dx}px, ${dy}px) scale(${startScale + (1 - startScale) * p})`;
+        };
+
+        let loaded = document.readyState === 'complete';
+        window.addEventListener('load', () => { loaded = true; }, { once: true });
+        window.addEventListener('resize', measure);
+
+        const finish = () => {
+            window.removeEventListener('resize', measure);
+            root.classList.add('intro-landed');
+            root.classList.remove('is-loading');
+            markReady();
+            loader.remove();
+            weighTitles();
+            try { sessionStorage.setItem('loaded', '1'); } catch (e) {}
+        };
+
+        let phase = 'count';
+        let since = performance.now();
+        const begin = since;
+        const enter = (next, now) => { phase = next; since = now; };
+
+        const tick = (now) => {
+            const t = Math.max(0, now - since);
+            let p = 0;
+            if (phase === 'count') {
+                let c = easeOut(clamp01(t / COUNT));
+                if (!loaded && now - begin < MAX_WAIT) c = Math.min(c, 0.99);
+                const value = Math.floor(c * 100);
+                const digits = String(value).padStart(2, '0');
+                slots.forEach((_, i) => {
+                    const d = i - (n - digits.length);
+                    if (d >= 0) setChar(i, digits[d]); else flicker(i, now);
+                });
+                if (value >= 100) enter('decode', now);
+            } else if (phase === 'decode') {
+                const u = clamp01(t / DECODE);
+                slots.forEach((_, i) => { if (u >= settleAt[i] || u === 1) setChar(i, letters[i]); else flicker(i, now); });
+                if (u === 1) enter('hold', now);
+            } else if (phase === 'hold') {
+                if (t >= HOLD) {
+                    measure();
+                    // Reloaded further down the page: there is no hero word to land on, so just fade.
+                    if (target.bottom < 0 || target.top > window.innerHeight) {
+                        loader.classList.add('is-fading');
+                        setTimeout(finish, 600);
+                        return;
+                    }
+                    loader.classList.add('is-growing');
+                    enter('grow', now);
+                }
+            } else {
+                const g = clamp01(t / GROW);
+                p = easeInOut(g);
+                if (g > 0.6) markReady();
+                if (g === 1) { finish(); return; }
+            }
+            place(p);
+            requestAnimationFrame(tick);
+        };
+        measure();
+        place(0);
         requestAnimationFrame(tick);
+    };
+
+    if (loader && heroWord && root.classList.contains('is-loading')) {
+        // Letter positions are only right once the display font is in.
+        const font = document.fonts ? document.fonts.load('1em "CCS Wakatobi"') : Promise.resolve();
+        Promise.race([font, new Promise((done) => setTimeout(done, 1500))]).catch(() => {}).then(playIntro);
     } else {
         loader?.remove();
+        root.classList.remove('is-loading');
         requestAnimationFrame(markReady);
+        weighTitles();
+    }
+
+    /* ── Cursor: a negative ring, larger over links, a labelled badge over images ── */
+    if (finePointer) {
+        const cursor = document.createElement('div');
+        cursor.className = 'cursor';
+        cursor.setAttribute('aria-hidden', 'true');
+        cursor.innerHTML = '<div class="cursor-ring"></div><div class="cursor-plus"></div><div class="cursor-label"></div>';
+        document.body.appendChild(cursor);
+        const label = cursor.querySelector('.cursor-label');
+        const TYPING = 'input:not([type="radio"], [type="checkbox"]), textarea'; // keeps the native text cursor
+        const LINKS = 'a, button, label, select, summary, [role="button"], .hero-title, .page-title .display';
+
+        const setState = (target) => {
+            const badge = target.closest('[data-cursor], .work-media');
+            if (badge) label.textContent = badge.dataset.cursor || 'View';
+            cursor.classList.toggle('is-label', Boolean(badge));
+            cursor.classList.toggle('is-link', !badge && Boolean(target.closest(LINKS)));
+        };
+        document.addEventListener('pointermove', (e) => {
+            if (e.pointerType !== 'mouse') return;
+            // Hide the native cursor only once ours has a position to show at.
+            document.documentElement.classList.add('has-cursor');
+            cursor.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0)`;
+            cursor.classList.toggle('is-on', !e.target.closest?.(TYPING));
+        }, { passive: true });
+        document.addEventListener('pointerover', (e) => { if (e.target.closest) setState(e.target); });
+        document.addEventListener('mouseout', (e) => { if (!e.relatedTarget) cursor.classList.remove('is-on'); });
+        window.addEventListener('pointerdown', (e) => {
+            if (e.pointerType === 'mouse') cursor.classList.add('is-down');
+            else cursor.classList.remove('is-on');
+        });
+        ['pointerup', 'pointercancel', 'dragend', 'blur'].forEach((type) => {
+            window.addEventListener(type, () => cursor.classList.remove('is-down'));
+        });
     }
 
     /* ── Header + side rails react to scroll ────────────────────────── */
@@ -339,6 +578,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         zoomables.forEach((img) => {
             img.style.cursor = 'zoom-in';
+            img.dataset.cursor = 'Zoom';
             img.addEventListener('click', (e) => { e.preventDefault(); open(img); });
         });
         closeBtn.addEventListener('click', close);

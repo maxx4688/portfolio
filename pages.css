@@ -53,6 +53,16 @@
 .section-title .count { font-size: 0.36em; color: var(--muted); vertical-align: super; line-height: 0; margin-left: 0.25em; letter-spacing: 0; }
 .section-lead { color: var(--muted); max-width: 46ch; margin-top: 16px; font-size: 1.05rem; }
 
+/* Title letters that gain weight under the pointer (built in main.js).
+   CCS Wakatobi Bold is the regular outline grown 10 units on every side and kept
+   on the baseline, so a stroke reaches it through every weight in between. */
+.weight-letters { white-space: nowrap; }
+.weight-letters span {
+    display: inline-block;
+    white-space: pre;
+    -webkit-text-stroke: calc(var(--weight, 0) * 0.0348em) currentColor;
+}
+
 /* ── Home: hero ────────────────────────────────────────────────────────── */
 .hero {
     position: relative;
@@ -65,7 +75,7 @@
 }
 .hero-inner { position: relative; z-index: 1; display: grid; justify-items: center; }
 .hero-title { display: grid; justify-items: center; }
-.hero-title .display { font-size: clamp(4.4rem, 17vw, 17rem); }
+.hero-title .display { font-size: clamp(6rem, min(34vw, 40svh), 22rem); }
 .hero-title .script {
     margin-top: -0.32em;
     font-size: clamp(3rem, 10vw, 9.5rem);
@@ -886,7 +896,7 @@ body.project-detail main {
 
 /* ── Page titles: condensed word + script line ─────────────────────────── */
 .page-hero h1.page-title { display: grid; justify-items: start; max-width: none; font-size: inherit; line-height: 1; letter-spacing: 0; }
-.page-title .display { font-size: clamp(4.4rem, 15.5vw, 13rem); }
+.page-title .display { font-size: clamp(6rem, min(30vw, 34svh), 17rem); letter-spacing: 0.02em; }
 .page-title .script { margin: -0.08em 0 0 0.5em; font-size: clamp(2.4rem, 6vw, 5.2rem); transform: rotate(-4deg); transform-origin: left center; }
 .page-hero .lead { position: relative; z-index: 1; }
 .page-hero > * { position: relative; z-index: 1; }

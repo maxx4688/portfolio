@@ -23,7 +23,7 @@
 .js .reveal.visible .work-media,
 .js .reveal.visible.project-poster-main { clip-path: inset(0 0 0 0); }
 
-/* Hero: the shout drops in line by line once the loader lifts */
+/* Hero: the shout drops in line by line once the page is ready */
 .js .hero-title .display,
 .js .hero-title .script,
 .js .hero-est,
@@ -37,6 +37,11 @@
 .js .is-ready .hero-title .script { opacity: 1; transform: rotate(-4deg); transition-delay: 0.2s; }
 .js .is-ready .hero-est { opacity: 1; transform: none; transition-delay: 0.4s; }
 .js .is-ready .hero-intro { opacity: 1; transform: none; transition-delay: 0.5s; }
+
+/* With the intro, the loader's word stands in for the hero word until it lands */
+html.js.is-loading body .hero-title .display,
+html.js.intro-landed body .hero-title .display { transform: none; transition: none; }
+html.js.is-loading body .hero-title .display { opacity: 0; }
 
 @media (prefers-reduced-motion: reduce) {
     .js .reveal, .js .reveal .work-media, .js .reveal.project-poster-main,
